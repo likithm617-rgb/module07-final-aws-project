@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Module 07 — Final AWS Cloud Deployment</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+      }
+      .card {
+        max-width: 640px;
+        width: 100%;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      }
+      h1 { margin: 0 0 8px; font-size: 1.5rem; color: #38bdf8; }
+      p { margin: 0 0 20px; color: #cbd5e1; line-height: 1.5; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+      .badge {
+        background: #0f172a;
+        border: 1px solid #334155;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: #94a3b8;
+      }
+      button {
+        background: #0284c7;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover { background: #0369a1; }
+      pre {
+        margin-top: 18px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 14px;
+        overflow-x: auto;
+        font-size: 0.85rem;
+        color: #86efac;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Module 07: AWS Serverless Cloud App</h1>
+      <p>Live full-stack deployment connecting Amazon S3, API Gateway, AWS Lambda, IAM, and CloudWatch in <strong>ap-south-1</strong>.</p>
+      <div class="badges">
+        <span class="badge">Amazon S3</span>
+        <span class="badge">API Gateway</span>
+        <span class="badge">AWS Lambda</span>
+        <span class="badge">IAM</span>
+        <span class="badge">CloudWatch</span>
+      </div>
+      <button id="callApiBtn">Call Lambda API</button>
+      <pre id="output">Click "Call Lambda API" to fetch live JSON from likith-hello-api...</pre>
+    </div>
+
+    <script>
+      const API_URL = "https://ble35w83w7.execute-api.ap-south-1.amazonaws.com";
+      const btn = document.getElementById("callApiBtn");
+      const output = document.getElementById("output");
+
+      btn.addEventListener("click", async () => {
+        output.textContent = "Calling API Gateway...";
+        try {
+          const res = await fetch(API_URL);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          output.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          output.textContent = `Error: ${err.message}\nCheck that your Lambda route exists (e.g., /hello or GET /) and CORS is enabled.`;
+        }
+      });
+    </script>
+  </bobutton {
+        background: #0284c7;
+        color: #fff;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover { background: #0369a1; }
+      pre {
+        margin-top: 18px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 14px;
+        overflow-x: auto;
+        font-size: 0.85rem;
+        color: #86efac;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Module 07: AWS Serverless Cloud App</h1>
+      <p>Live full-stack deployment connecting Amazon S3, API Gateway, AWS Lambda, IAM, and CloudWatch in <strong>ap-south-1</strong>.</p>
+      <div class="badges">
+        <span class="badge">Amazon S3</span>
+        <span class="badge">API Gateway</span>
+        <span class="badge">AWS Lambda</span>
+        <span class="badge">IAM</span>
+        <span class="badge">CloudWatch</span>
+      </div>
+      <button id="callApiBtn">Call Lambda API</button>
+      <pre id="output">Click "Call Lambda API" to fetch live JSON from likith-hello-api...</pre>
+    </div>
+
+    <script>
+      const API_URL = "https://ble35w83w7.execute-api.ap-south-1.amazonaws.com";
+      const btn = document.getElementById("callApiBtn");
+      const output = document.getElementById("output");
+
+      btn.addEventListener("click", async () => {
+        output.textContent = "Calling API Gateway...";
+        try {
+          const res = await fetch(API_URL);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          output.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          output.textContent = `Error: ${err.message}\nCheck that your Lambda route exists (e.g., /hello or GET /) and CORS is enabled.`;
+        }
+      });
+    </script>
+  </body>
+</html>
